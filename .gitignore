@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+node_modules/
+dist/
+*.log
+*secret*.json
+*oauth*.json
+web.json
+desktop.json
+credentials*.json
+token*.json
+.youtube-mcp-cli/
+.sites-checkout/

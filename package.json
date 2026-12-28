@@ -1,0 +1,15 @@
+{
+  "name": "youtube-mcp-cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "YouTube MCP za privatni ChatGPT Site i lokalni rad",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node site/build.mjs",
+    "start": "node src/local.mjs mcp"
+  }
+}

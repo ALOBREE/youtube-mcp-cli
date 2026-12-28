@@ -1,0 +1,13 @@
+YOUTUBE MCP + CLI  /  PRVO POVEZIVANJE
+
+1. U ChatGPT-u na svom nalogu otvori novi razgovor u režimu Work ili Codex sa pristupom alatu Sites. Priloži originalni ZIP sa kodom.
+2. Kopiraj odlomak ispod u poruku. Ako ZIP već imaš otvoren u Codexu, možeš raditi iz tog foldera.
+3. Kad dobiješ svoju privatnu adresu, prati uputstvo u PDF-u. Za rad kroz ChatGPT ne treba lokalna instalacija.
+
+PORUKA ZA CHATGPT
+
+Postavi YouTube MCP iz ovog ZIP-a na mom ChatGPT nalogu. Koristi ChatGPT Sites i napravi NOVI privatni Site samo za mene, sa nazivom „Moj YouTube MCP“. Nemoj mijenjati postojeće projekte, objavljivati javno ili davati pristup drugima. Pročitaj INSTALACIJA.md i provjeri izvorni kod. Ovo je gotov Cloudflare Worker sa 22 MCP alata. Upotrijebi priloženi kod, R2 BUCKET i novu tajnu YT_STORE_KEY prema uputstvu. Testiraj, objavi privatno, provjeri pristup i registraciju MCP alata. Vrati mi link do moje privatne stranice i tačnu Google povratnu adresu. Zatim me vodi kroz povezivanje mog kanala. Ja ću lično izabrati svoj Google OAuth JSON na privatnoj stranici. Nemoj tražiti da ti šaljem tajne, pristupati tuđim kanalima ili mijenjati YouTube sadržaj.
+
+VAŽNO
+
+U razgovor ide samo paket projekta. Google OAuth JSON odaberi isključivo na svojoj novoj privatnoj stranici. Ne dijeli pristupne podatke. Za opcionalnu lokalnu instalaciju vidi README.md.

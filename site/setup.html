@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>YouTube MCP · Moj kanal</title>
+<style>
+:root{--ink:#191b22;--muted:#595f6f;--line:#e2e4ea;--blue:#314eba;--green:#006b49;--paper:#fff;--soft:#f6f7fa;--red:#bb1d33}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+main,header,footer{width:min(900px,92%);margin:auto}
+header,footer,.row,.tools,.file,.brand,.pill,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer,.bar,.file{justify-content:space-between}
+header,footer{padding:22px 0}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:19px;letter-spacing:-.6px;font-weight:750}
+.pill{font-weight:600;font-size:13px;gap:7px;color:var(--muted)}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:#959baa}
+.pill.online{color:var(--green)}.online:before{background:#159361}
+.intro{padding:34px 0 23px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(31px,5vw,44px);line-height:1.13;letter-spacing:-.045em}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.5px}
+h3{font-size:17px}
+p{color:var(--muted);margin-top:7px}
+.intro p{max-width:660px}
+.card{border:1px solid var(--line);background:var(--paper);border-radius:20px;box-shadow:0 4px 16px #19234204;overflow:hidden}
+.step{display:grid;grid-template-columns:35px minmax(0,1fr);gap:17px;padding:25px 30px}
+.step+.step,.file+.file{border-top:1px solid var(--line)}
+.num{display:grid;place-items:center;border-radius:50%;width:35px;height:35px;background:#222632;color:white;font-size:15px;font-weight:700}
+.step h2{padding-top:4px}
+.tools,.row,form,.filelist,progress,.check{margin-top:14px}
+a{color:var(--blue);text-underline-offset:3px;font-weight:550}
+button,.btn,input::file-selector-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;background:white;border:1px solid #d3d7e0;border-radius:11px;color:var(--ink);font:600 14px/1.35 inherit;cursor:pointer;text-decoration:none;transition:background .15s}
+button,.btn,input::file-selector-button{font-family:inherit;font-size:14px;font-weight:600;line-height:1.35}
+.btn:after{content:"↗";margin-left:7px;color:var(--muted)}
+button:hover,.btn:hover,input::file-selector-button:hover{background:#eff1f6}
+.primary{background:#222632;color:white;border-color:#222632}
+.primary:hover{background:#383d50}
+.danger{color:var(--red)}
+button:disabled,input:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #6993ef;outline-offset:3px}
+code,.mono{font:14px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.row{background:var(--soft);border-radius:12px;padding:10px 12px;gap:12px}
+.row span,.row code,.file div{flex:1 1 190px;min-width:0}
+.small,footer{font-size:14px;color:var(--muted)}
+input[type=file]{max-width:100%;display:block;margin-top:8px;font:inherit;font-size:14px}
+input::file-selector-button{margin-right:10px}
+.check{display:flex;align-items:flex-start;gap:9px;font-weight:600;cursor:pointer}
+input[type=checkbox]{margin:3px 0 0;flex:none;accent-color:#242938;width:19px;height:19px}
+.hint{margin:3px 0 0 28px}
+.notice{padding:13px 17px;background:#e0f7ef;color:var(--green);border-radius:12px;margin:0 0 16px;font-size:15px;overflow-wrap:anywhere}
+.notice.bad{background:#ffeaee;color:#951626}
+.pad{padding:26px 30px}
+.pad+.pad,.card+.card{margin-top:20px}
+#profile h2{font-size:27px}
+#mode{border-radius:7px;background:#e5f6f0;color:var(--green);padding:5px 10px;font-size:14px;font-weight:620}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.file{padding:13px 0;overflow-wrap:anywhere}
+.file div strong,.file div code{display:block}
+.filelist:empty{display:none}
+summary{cursor:pointer;font-size:18px;font-weight:650}
+progress{width:100%;accent-color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:610px){.step,.pad{padding:20px 16px}.step{grid-template-columns:1fr;gap:8px}.num{width:29px;height:29px}.step h2{padding:0}.intro{padding:24px 0 20px}.tools .btn,.tools button,.row button{flex:1 1 auto}.row code,.row span{flex-basis:100%}header,footer{padding:17px 0}.brand{font-size:17px}.small{font-size:14px}.file div{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="36" height="26" viewBox="0 0 36 26"><rect width="36" height="26" rx="8" fill="#ec1833"/><path d="M14 7.5 24 13 14 18.5Z" fill="white"/></svg>YouTube MCP</div>
+<div id="state" class="pill" role="status">Provjeravam vezu…</div>
+</header>
+<main>
+<div class="intro">
+<h1 id="heading">Poveži svoj kanal</h1>
+<p id="subtitle">U tri koraka poveži YouTube sa ChatGPT-om. Počni s pregledom analitike, videa i komentara. Dozvole za izmjene možeš dodati kasnije.</p>
+</div>
+<div class="notice" role="status" id="message" hidden></div>
+<section class="card pad" id="profile" hidden>
+<div class="bar"><h2 id="channelName"></h2><span id="mode"></span></div>
+<p id="identity" class="mono"></p>
+<p>Provjeri da li su ime i ID kanala tačni. Ako je izabran pogrešan kanal, isključi ga i prijavi se ponovo.</p>
+<div class="tools"><button class="primary" id="check">Provjeri kanal</button><button id="settings">Promijeni dozvole</button><button class="danger" id="disconnect">Isključi kanal</button></div>
+<hr>
+<h3>Prvi upit u ChatGPT-u</h3>
+<p>U meniju <b>Plugins → Personal → Created by you</b> izaberi dodatak ove stranice. Ako vidiš <b>Install</b> ili <b>Connect</b>, klikni na dugme. Otvori novi razgovor i izaberi dodatak.</p>
+<div class="row"><span id="prompt">Provjeri koji je YouTube kanal povezan. Prikaži njegov ID i pet posljednjih videa sa brojem pregleda. Nemoj ništa mijenjati.</span><button data-copy="prompt">Kopiraj upit</button></div>
+</section>
+<section class="card" id="setup" hidden>
+<div class="step"><span class="num">1</span><div>
+<h2>Uključi dva Google servisa</h2>
+<p>Prijavi se kao vlasnik kanala i <a target="_blank" rel="noopener" href="https://console.cloud.google.com/projectcreate">napravi Google Cloud projekat</a>. Otvori oba servisa. Svaki put provjeri da je na vrhu izabran isti projekat i klikni <b>Enable</b>.</p>
+<div class="tools"><a class="btn" target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com">YouTube Data API v3</a><a class="btn" target="_blank" rel="noopener" href="https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com">YouTube Analytics API</a></div>
+</div></div>
+<div class="step"><span class="num">2</span><div>
+<h2>Napravi OAuth klijent</h2>
+<p>Za vlastiti Google nalog izaberi <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/overview/personal">Personal</a> ako je dostupan. Za <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/overview">External</a> unesi naziv i kontakt, pa u <b>Audience → Test users</b> dodaj svoju Google adresu. U režimu <b>Testing</b> prijava može isteći za sedam dana.</p>
+<p>U <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/scopes">Data Access</a> po potrebi dodaj <code>youtube.readonly</code> i <code>yt-analytics.readonly</code>. Za izmjene dodaj <code>youtube.force-ssl</code> i <code>youtube.upload</code>.</p>
+<p>Otvori <a target="_blank" rel="noopener" href="https://console.cloud.google.com/auth/clients/create">Create client</a> i izaberi <b>Web application</b>. Ako Google nudi opciju za AI agenta, označi je. U <b>Authorized redirect URIs</b> zalijepi cijelu adresu ispod.</p>
+<div class="row"><code id="redirect"></code><button data-copy="redirect">Kopiraj adresu</button></div>
+<p>Klikni <b>Create</b> i odmah preuzmi <b>JSON</b> na svoj uređaj. Sačuvaj ga na sigurnom mjestu.</p>
+</div></div>
+<div class="step"><span class="num">3</span><div>
+<h2>Prijavi se na YouTube</h2>
+<p>Odaberi preuzeti fajl ovdje na svojoj privatnoj stranici. Aplikacija šalje samo ID i tajnu klijenta te izbor dozvola svom serveru. Ne šalji JSON u razgovor.</p>
+<form id="login">
+<label for="oauth"><b>Web OAuth JSON</b></label>
+<input type="file" id="oauth" accept=".json,application/json" required>
+<label class="check"><input type="checkbox" id="manage">Omogući upravljanje kanalom</label>
+<p id="permission" class="small hint">Samo čitanje. Izmjene na YouTubeu su isključene.</p>
+<div class="tools"><button type="submit" class="primary" id="connect">Poveži kanal</button><button type="button" id="cancel" hidden>Odustani</button></div>
+<p role="alert" class="small" id="loginError"></p>
+</form>
+</div></div>
+</section>
+<details class="card pad" id="media" hidden>
+<summary>Privatni fajlovi</summary>
+<p>Ako prilog iz razgovora ne prolazi, dodaj ga ovdje i kopiraj njegov <code>fileId</code> u upit. Ovaj korak samo čuva fajl. Za slanje na YouTube potreban je poseban zahtjev.</p>
+<p class="small">MP4, MOV, M4V, WebM do 512 MiB · JPG, PNG do 8 MiB · SRT, VTT do 2 MiB.</p>
+<form id="upload">
+<label for="attachment"><b>Izaberi fajl</b></label>
+<input id="attachment" type="file" required accept=".mp4,.mov,.m4v,.webm,.png,.jpg,.jpeg,.srt,.vtt">
+<div class="tools"><button id="send" class="primary">Dodaj fajl</button><button type="button" id="refresh">Osvježi listu</button></div>
+<progress id="progress" value="0" max="100" aria-label="Napredak prenosa" hidden></progress>
+<p role="status" id="progressText" class="small"></p>
+</form>
+<div id="list" class="filelist"></div>
+</details>
+</main>
+<footer><span>Privatni pristup · YouTube MCP</span><a href="https://myaccount.google.com/connections" rel="noopener" target="_blank">Google dozvole ↗</a></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const callback = location.origin + '/google/return';
+$('redirect').textContent = callback;
+const params = new URLSearchParams(location.search);
+if(params.has('connected') || params.has('error')) history.replaceState(null,'',location.pathname);
+function notice(text,bad=false){
+  $('message').textContent = text;
+  $('message').classList.toggle('bad',bad);
+  $('message').hidden = !text;
+}
+async function api(path,body){
+  const response = await fetch('/api/'+path, {method:body?'POST':'GET',redirect:'error',cache:'no-store',
+    ...(body ? {headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {})});
+  const data = await response.json().catch(()=>null);
+  if(!response.ok || !data || data.error) throw new Error(data?.error || 'Zahtjev nije uspio. Osvježi stranicu i pokušaj ponovo.');
+  return data;
+}
+async function copy(value,button){
+  const original=button.textContent;
+  try {
+    await navigator.clipboard.writeText(value);
+    button.textContent='Kopirano ✓';
+    button.disabled=true;
+    setTimeout(()=>{button.textContent=original; button.disabled=false},1600);
+  } catch { window.prompt('Označi i kopiraj tekst',value) }
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy($(b.dataset.copy).textContent,b));
+function permission(){
+  $('permission').textContent=$('manage').checked?'Možeš odobriti pojedinačne izmjene i slanje privatnih videa.':'Samo čitanje. Izmjene na YouTubeu su isključene.';
+}
+$('manage').onchange=permission;
+function render(data){
+  const c=data.connected && data.channel;
+  $('state').textContent=c?'Kanal povezan':'Nema povezanog kanala';
+  $('state').classList.toggle('online',!!c);
+  $('profile').hidden=$('media').hidden=$('cancel').hidden=!c;
+  $('setup').hidden=!!c;
+  $('heading').textContent=c?'Tvoj YouTube kanal':'Poveži svoj kanal';
+  $('subtitle').hidden=!!c;
+  $('login').reset();
+  $('loginError').textContent='';
+  permission();
+  if(c){
+    $('channelName').textContent=c.title;
+    $('identity').textContent=[c.handle,c.id].filter(Boolean).join(' · ');
+    $('mode').textContent=c.manage?'Čitanje i upravljanje':'Samo čitanje';
+  } else {
+    $('media').open=false;
+    $('list').replaceChildren();
+    $('upload').reset();
+    $('progress').hidden=true;
+    $('progressText').textContent='';
+  }
+}
+$('settings').onclick=()=>{
+  $('setup').hidden=false;
+  $('oauth').focus();
+};
+$('cancel').onclick=()=>{
+  $('login').reset(); permission();
+  $('setup').hidden=true;
+  $('settings').focus();
+};
+$('login').onsubmit=async event=>{
+  event.preventDefault();
+  $('connect').disabled=true;
+  $('loginError').textContent='Provjeravam OAuth klijent…';
+  try{
+    const file=$('oauth').files[0];
+    if(!file || file.size>131072) throw Error('Izaberi mali JSON fajl preuzet sa Google Auth Platform.');
+    let web;
+    try{ web=JSON.parse(await file.text()).web } catch { throw Error('Nevažeći JSON. Ponovo preuzmi podatke za Web application.'); }
+    if(typeof web?.client_id!=='string' || !web.client_id || typeof web.client_secret!=='string' || !web.client_secret)
+      throw Error('Izaberi JSON za Web application koji sadrži ID i tajnu klijenta.');
+    if(Array.isArray(web.redirect_uris)&&!web.redirect_uris.includes(callback))
+      throw Error('Povratna adresa se ne poklapa. Dodaj adresu iz drugog koraka i preuzmi ažurirani JSON.');
+    const data=await api('login',{clientId:web.client_id, clientSecret:web.client_secret, manage:$('manage').checked});
+    const url=new URL(data.url);
+    if(url.origin!=='https://accounts.google.com') throw Error('Neispravna adresa za Google prijavu.');
+    $('oauth').value='';
+    $('loginError').textContent='Otvaram Google prijavu…';
+    window.location.assign(url.href);
+  } catch(e){ $('loginError').textContent=e.message; $('connect').disabled=false }
+};
+async function status(action){
+  if(action==='disconnect' && !confirm('Isključiti ovaj YouTube kanal? Za ponovni pristup biće potrebna nova prijava.')) return;
+  const buttons=[$('check'),$('disconnect'),$('settings')];
+  buttons.forEach(b=>b.disabled=true);
+  try {
+    const data=await api(action,action==='status'?undefined:{});
+    render(data);
+    if(action==='status' && params.has('error')) notice(params.get('error') || 'Prijava nije uspjela. Pokušaj ponovo.',true);
+    else if(action==='disconnect') notice(data.notice || 'Veza s kanalom je uklonjena.');
+    else if(data.connected && (action==='check'||params.get('connected')==='1'))
+      notice(action==='check'?'YouTube je potvrdio pristup kanalu.':'Kanal je povezan. Provjeri podatke ispod.');
+    else notice(data.notice || '');
+  } catch(e){
+    notice(e.message,true);
+    if(action==='status') { $('state').textContent='Provjera nije uspjela'; $('setup').hidden=false; }
+  } finally {buttons.forEach(b=>b.disabled=false)}
+}
+$('check').onclick=()=>status('check');
+$('disconnect').onclick=()=>status('disconnect');
+const fileMsg=text=>{ $('progressText').textContent=text };
+function element(tag,label){
+  const el=document.createElement(tag);
+  el.textContent=label;
+  return el;
+}
+async function files(){
+  try{
+    const data=await api('files');
+    const list=$('list');
+    list.replaceChildren();
+    if(!data.files.length) list.append(element('p','Nema dodatih fajlova.'));
+    for(const f of data.files){
+      const row=element('div',''),info=element('div','');
+      row.className='file';
+      info.append(element('strong',f.name),element('small',(f.size/1048576).toFixed(2)+' MiB · '+(f.ready?'Spreman':'Nedovršen prenos')));
+      row.append(info);
+      if(f.ready){
+        info.append(element('code',f.fileId));
+        const btn=element('button','Kopiraj fileId');
+        btn.onclick=()=>copy(f.fileId,btn);
+        row.append(btn);
+      }
+      const remove=element('button','Ukloni');
+      remove.className='danger';
+      remove.onclick=async()=>{
+        if(!confirm('Ukloniti ovaj fajl iz privatnog skladišta?')) return;
+        remove.disabled=true;
+        try {await api('remove',{fileId:f.fileId}); fileMsg('Fajl je uklonjen.'); await files()}
+        catch(e){fileMsg(e.message);remove.disabled=false}
+      };
+      row.append(remove);
+      list.append(row);
+    }
+  }catch(e){fileMsg(e.message)}
+}
+$('media').ontoggle=()=>{if($('media').open) files()};
+$('refresh').onclick=files;
+function base64(bytes){
+  let binary='';
+  for(let n=0;n<bytes.length;n+=16384) binary+=String.fromCharCode(...bytes.subarray(n,n+16384));
+  return btoa(binary);
+}
+$('upload').onsubmit=async event=>{
+  event.preventDefault();
+  const file=$('attachment').files[0];
+  const ext=file?.name.toLowerCase().match(/\.([a-z0-9]+)$/)?.[1];
+  const max={mp4:512,mov:512,m4v:512,webm:512,png:8,jpg:8,jpeg:8,srt:2,vtt:2}[ext];
+  if(!file || typeof max!=='number' || file.size<4 || file.size>max*1048576) return fileMsg('Provjeri format i veličinu fajla.');
+  const disabled=['send','attachment','refresh','disconnect','settings','check'];
+  disabled.forEach(k=>$(k).disabled=true);
+  $('progress').hidden=false;
+  $('progress').value=0;
+  fileMsg('Prenos je počeo. Ostavi stranicu otvorenu.');
+  try{
+    const chunk=786432;
+    let fileId;
+    for(let part=0;part*chunk<file.size;part++){
+      const end=Math.min((part+1)*chunk,file.size);
+      const dataBase64=base64(new Uint8Array(await file.slice(part*chunk,end).arrayBuffer()));
+      const data=await api('chunk',{...(part?{fileId}:{name:file.name,size:file.size}),part,dataBase64});
+      if(!data.fileId || (fileId&&data.fileId!==fileId) || !!data.ready!==(end===file.size) ||
+         (!data.ready&&data.nextPart!==part+1)) throw Error('Prenos nije potvrđen. Provjeri listu fajlova.');
+      fileId=data.fileId;
+      $('progress').value=100*end/file.size;
+      fileMsg('Preneseno '+Math.floor($('progress').value)+'%');
+    }
+    $('upload').reset();
+    fileMsg('Fajl je spreman. Kopiraj njegov fileId ispod.');
+  }catch(e){fileMsg(e.message)}
+  finally{ disabled.forEach(k=>$(k).disabled=false); await files() }
+};
+status('status');
+</script>
+</body>
+</html>
